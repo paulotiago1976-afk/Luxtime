@@ -1,0 +1,81 @@
+index.html
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxTime — Relógios de Luxo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-black text-white">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center p-6 border-b border-neutral-800">
+    <h1 class="text-3xl font-bold">⌚ LuxTime</h1>
+    <div id="cart-count" class="text-sm">Carrinho: 0</div>
+  </header>
+
+  <!-- Hero -->
+  <section class="text-center py-20">
+    <h2 class="text-5xl font-extrabold mb-6">Relógios de Luxo Exclusivos</h2>
+    <p class="text-neutral-400 max-w-xl mx-auto">
+      Precisão suíça, design icónico e prestígio intemporal.
+    </p>
+  </section>
+
+  <!-- Products -->
+  <section class="grid md:grid-cols-3 gap-8 px-8 pb-20">
+
+    <div class="bg-neutral-900 rounded-2xl overflow-hidden hover:scale-105 transition">
+      <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa" class="h-60 w-full object-cover" />
+      <div class="p-5">
+        <h3 class="text-xl font-semibold">Rolex Submariner</h3>
+        <p class="text-amber-400 text-lg mb-4">€ 12 500</p>
+        <button onclick="addToCart(12500)" class="w-full bg-amber-500 hover:bg-amber-600 text-black py-2 rounded-xl font-semibold">Adicionar ao Carrinho</button>
+      </div>
+    </div>
+
+    <div class="bg-neutral-900 rounded-2xl overflow-hidden hover:scale-105 transition">
+      <img src="https://images.unsplash.com/photo-1518544888061-bd46f2f52c15" class="h-60 w-full object-cover" />
+      <div class="p-5">
+        <h3 class="text-xl font-semibold">Patek Philippe Nautilus</h3>
+        <p class="text-amber-400 text-lg mb-4">€ 68 000</p>
+        <button onclick="addToCart(68000)" class="w-full bg-amber-500 hover:bg-amber-600 text-black py-2 rounded-xl font-semibold">Adicionar ao Carrinho</button>
+      </div>
+    </div>
+
+    <div class="bg-neutral-900 rounded-2xl overflow-hidden hover:scale-105 transition">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" class="h-60 w-full object-cover" />
+      <div class="p-5">
+        <h3 class="text-xl font-semibold">Audemars Piguet Royal Oak</h3>
+        <p class="text-amber-400 text-lg mb-4">€ 42 000</p>
+        <button onclick="addToCart(42000)" class="w-full bg-amber-500 hover:bg-amber-600 text-black py-2 rounded-xl font-semibold">Adicionar ao Carrinho</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-neutral-800 p-6 text-center">
+    <p class="text-neutral-500">© 2026 LuxTime — Relógios de Luxo</p>
+    <p id="cart-total" class="text-neutral-600 mt-1">Total: € 0</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    let count = 0;
+    let total = 0;
+
+    function addToCart(price) {
+      count++;
+      total += price;
+      document.getElementById('cart-count').innerText = 'Carrinho: ' + count;
+      document.getElementById('cart-total').innerText = 'Total: € ' + total.toLocaleString('pt-PT');
+    }
+  </script>
+
+</body>
+</html>
